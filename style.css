@@ -185,6 +185,9 @@ header nav .overlay > i.close {
 header nav .overlay .overlay-content {
     color: white;
     padding: 3rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
 header nav .overlay .overlay-content .overlay-links ul {
@@ -195,8 +198,7 @@ header nav .overlay .overlay-content .overlay-links ul {
 header nav .overlay .overlay-content .overlay-contact {
     margin-top: 2rem;
     display: flex;
-    gap: 1rem;
-    
+    gap: 2.5rem;
 }
 
 header nav .overlay .overlay-content .overlay-contact i {
@@ -714,7 +716,7 @@ main .title button:hover::before {
 }
 
 .middle .gallery p {
-    font-size: clamp(1.5rem, 2vw, 2rem);
+    font-size: clamp(1.5rem, 2.5vw, 3rem);
     color: var(--darker-orange);
     text-align: center;
     padding: 2rem 0;
@@ -746,7 +748,7 @@ main .title button:hover::before {
 .middle .numbers {
     display: flex;
     justify-content: space-evenly;
-    padding: 3rem 0;
+    padding: 3rem 2rem;
     background-color: var(--gray);
 }
 
@@ -755,25 +757,17 @@ main .title button:hover::before {
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 3rem;
+    text-align: center;
+    padding: 2rem;
     gap: 2rem;
     background-color: #192531;
     border-radius: 10px;
+    font-size: clamp(1.5rem, 2.5vw, 2.5rem);
+    color: white;
 }
 
 .middle .numbers .numbers-container i {
-    font-size: 3rem;
     color: #00df82;
-}
-
-.middle .numbers .numbers-container span.numbers-count {
-    font-size: 2.5rem;
-    color: white;
-}
-
-.middle .numbers .numbers-container p {
-    font-size: 2rem;
-    color: white;
 }
 
 footer {
@@ -781,7 +775,7 @@ footer {
     display: flex;
     flex-direction: column;
     justify-content: space-evenly;
-    gap: 3rem;
+    gap: 1rem;
     padding: 2rem;
 }
 
@@ -795,12 +789,28 @@ footer .links .left {
     gap: 1rem;
 }
 
+footer .links .links-l {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+footer .links .links-l a {
+    color: #101820;
+    text-decoration: none;
+    transition: 0.3s;
+    font-size: 1.2rem;
+}
+
+footer .links .links-l a:hover {
+    transform: translateX(10px);
+}
 
 footer .links .right {
     margin-left: 10rem;
     display: flex;
     flex-direction: column;
-    align-items: center;
+    text-align: center;
     gap: 1rem;
 }
 
@@ -810,8 +820,6 @@ footer .links .right form {
     align-items: center;
     gap: 1.5rem;
 }
-
-
 
 footer .links .right form input {
     border: none;
@@ -844,23 +852,6 @@ footer .links p {
     font-size: 1.7rem;
 }
 
-footer .links .links-l {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-}
-
-footer .links .links-l a {
-    color: #101820;
-    text-decoration: none;
-    transition: 0.3s;
-    font-size: 1.2rem;
-    width: fit-content;
-}
-
-footer .links .links-l a:hover {
-    transform: translateX(10px);
-}
 
 footer .partners {
     display: flex;
@@ -875,7 +866,8 @@ footer .partners p {
 
 footer .partners .boxes {
     display: flex;
-    justify-content: space-evenly;
+    gap: 1rem;
+    flex-wrap: wrap;
 }
 
 footer .partners .partner {
@@ -906,6 +898,34 @@ footer .contact .contact-s i {
     padding-right: 1rem;
 }
 
+@media (max-width:1000px) {
+
+    .middle .offers {
+        padding: 2rem ;
+    }
+
+    .middle .cards {
+        gap: 1rem;
+    }
+
+    .middle .cards .card {
+        height: 300px;
+        width: 250px;
+        align-items: center;
+    }
+
+    .middle .cards .card span {
+        font-size: 1.5rem;
+    }
+
+    .middle .cards .card p {
+        font-size: 1rem;
+    }
+
+    .middle .card ul {
+        gap: 1rem;
+    }
+}
 
 @media (max-width:900px) {
 
@@ -960,42 +980,82 @@ footer .contact .contact-s i {
     .middle .about .locations {
         margin-top: 1rem;
     }
+
+    .middle .about .locations .city:hover {
+    border: 1px solid transparent;
+}
+
+    .middle .card:hover {
+    transform: scale(1);
+    }
+
+    .middle .classes .classes-wrapper .class .overlay-card button:hover {
+    border: 1px solid transparent;
+    border-bottom: 1px solid white;
+    border-radius: 0;
+    }
+
+    .middle .swiper .swiper-wrapper .swiper-slide .trainers-overlay {
+        opacity: 1;
+    }
+
+    .middle .gallery .gallery-wrapper {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .middle .gallery .gallery-wrapper .gallery-col-2 {
+    grid-column: span 1;
+    }
+
+    .middle .gallery .gallery-wrapper .gallery-row-2 {
+        grid-row: span 1;
+    }
+
+    .middle .numbers {
+        gap: 1rem;
+        flex-direction: column;
+    }
+
+    .middle .numbers .numbers-container {
+        padding: 1rem;
+        gap: 1rem;
+    }
+
+    footer p {
+        padding: 1rem;
+        text-align: center;
+    }
+
+    footer .links {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    footer .links .links-l {
+        flex-direction: row;
+    }
+
+    footer .links .right {
+        margin-left: 0;
+    }
+
+    footer .partners .partner {
+    height: 100px;
+    width: 150px;
+    }
+
+    footer .links .links-l a:hover {
+    transform: translateX(0);
+    }
+
+    footer .contact {
+        gap: 1rem;
+    }
 }
 
 
 
-@media (max-width:1000px) {
 
-    .middle .offers {
-        padding: 2rem ;
-    }
-
-    .middle .cards {
-        gap: 1rem;
-    }
-
-    .middle .cards .card {
-        height: 300px;
-        width: 250px;
-        align-items: center;
-    }
-
-    .middle .cards .card span {
-        font-size: 1.5rem;
-    }
-
-    .middle .cards .card p {
-        font-size: 1rem;
-    }
-
-    .middle .card ul {
-        gap: 1rem;
-    }
-
-    /* .middle .offers p.offers-title {
-        font-size: 2rem;
-    } */
-}
 
 @media (max-width:400px){
 
