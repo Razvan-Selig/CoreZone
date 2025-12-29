@@ -1,0 +1,9 @@
+{
+  "users": [
+    {
+      "email": "b@gi.com",
+      "password": "12345",
+      "id": 1
+    }
+  ]
+}
